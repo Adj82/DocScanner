@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -20,10 +19,6 @@ class PdfService {
           },
         ),
       );
-    }
-
-    if (kIsWeb) {
-      return File('$fileName.pdf');
     }
 
     final output = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();

@@ -1,9 +1,0 @@
-{
-  "name": "folio-doc-scanner",
-  "version": "1.0.0",
-  "description": "Folio - The Offline Document Studio",
-  "private": true,
-  "scripts": {
-    "build": "chmod +x build.sh && ./build.sh"
-  }
-}

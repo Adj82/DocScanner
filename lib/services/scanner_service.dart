@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -20,9 +19,6 @@ class ScannerService {
   }
 
   Future<File> saveImageToPermanentStorage(File image) async {
-    if (kIsWeb) {
-      return image;
-    }
     final directory = await getApplicationDocumentsDirectory();
     final folioDir = Directory(p.join(directory.path, 'scans'));
 
@@ -38,7 +34,6 @@ class ScannerService {
 
   /// Smart document name based on detected content keywords.
   Future<String> getSmartName(File image) async {
-    if (kIsWeb) return 'New_Document';
     try {
       final inputImage = InputImage.fromFile(image);
       final RecognizedText recognizedText =
@@ -64,7 +59,6 @@ class ScannerService {
   /// Full OCR text extraction from a single image file.
   /// Returns recognized text, or empty string if nothing found.
   Future<String> extractTextFromImage(File image) async {
-    if (kIsWeb) return 'OCR text recognition is supported on mobile devices.';
     try {
       final inputImage = InputImage.fromFile(image);
       final RecognizedText recognizedText =
@@ -76,8 +70,6 @@ class ScannerService {
   }
 
   void dispose() {
-    if (!kIsWeb) {
-      _textRecognizer.close();
-    }
+    _textRecognizer.close();
   }
 }

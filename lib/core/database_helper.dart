@@ -1,7 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import '../models/folder_model.dart';
 import '../models/document_model.dart';
 import '../models/page_model.dart';
@@ -19,9 +17,6 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDB(String filePath) async {
-    if (kIsWeb) {
-      databaseFactory = databaseFactoryFfiWeb;
-    }
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
@@ -58,7 +53,7 @@ class DatabaseHelper {
         imagePath TEXT NOT NULL,
         pageOrder INTEGER NOT NULL,
         metadata TEXT,
-        FOREIGN KEY (documentId) REFERENCES documents (id) ON DELETE CASCADE
+        FOREIGN KEY (documentId) REFERENCES folders (id) ON DELETE CASCADE
       )
     ''');
 
