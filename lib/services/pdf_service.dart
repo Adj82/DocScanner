@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -8,7 +9,8 @@ class PdfService {
     final pdf = pw.Document();
 
     for (var imageFile in images) {
-      final image = pw.MemoryImage(imageFile.readAsBytesSync());
+      final bytes = await imageFile.readAsBytes();
+      final image = pw.MemoryImage(bytes);
       pdf.addPage(
         pw.Page(
           build: (pw.Context context) {
@@ -18,6 +20,10 @@ class PdfService {
           },
         ),
       );
+    }
+
+    if (kIsWeb) {
+      return File('$fileName.pdf');
     }
 
     final output = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();
